@@ -10,39 +10,6 @@ The cybersecurity homelab runs on a **Kali Linux host** using **VirtualBox**. A 
 
 ![Home Lab Network Architecture](images/home_lab_network_architecture.png)
 
-```mermaid
-flowchart TD
-    subgraph Host["Physical Kali Host"]
-        KALI_MGMT["Host Interface (vboxnet0)<br>192.168.56.1"]
-        KALI_ATTACK["Attack Interface (vboxnet1)<br>192.168.100.10"]
-    end
-
-    subgraph Firewalls["pfSense Gateway & Router"]
-        PFSENSE["pfSense Firewall"]
-    end
-
-    subgraph LabSegments["Lab Segments"]
-        MGMT["MGMT (10.0.0.0/24)<br>Admin Plane"]
-        CYBER["Cyber Range (10.10.10.0/24)<br>DMZ / Target Systems"]
-        AD["AD Lab (10.20.20.0/24)<br>Domain Controller & Endpoints"]
-        SEC["Security (10.30.30.0/24)<br>Wazuh Server: 10.30.30.10"]
-        MAL["Malware (10.40.40.0/24)<br>Isolated Detonation Sandboxes"]
-    end
-
-    KALI_MGMT -->|Administration| PFSENSE
-    KALI_ATTACK -->|Exploitation / Drills| PFSENSE
-
-    PFSENSE --- MGMT
-    PFSENSE --- CYBER
-    PFSENSE --- AD
-    PFSENSE --- SEC
-    PFSENSE --- MAL
-
-    CYBER -.->|Agent (1514-1515/TCP)| SEC
-    AD -.->|Agent (1514-1515/TCP)| SEC
-    CYBER -.->|Syslog (514/UDP)| SEC
-```
-
 ---
 
 ## 2. Segment Subnet Allocations
