@@ -1,0 +1,42 @@
+# Wazuh installer packages and credentials
+*.tar
+*.tar.gz
+*.tgz
+wazuh-install-files/
+wazuh-passwords.txt
+
+# Firewall configurations and exports
+config.xml
+pfSense-backup-*.xml
+
+# Environment, secrets, and credentials
+*.env
+*.env.*
+.env
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+
+# SSH keys and sensitive materials
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+*.id_rsa
+known_hosts
+
+# Logs, alert captures, and temporary dumps
+*.log
+alerts.json
+archives.json
+*.tmp
+*.swp
+*~
+
+# Operating system and editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
