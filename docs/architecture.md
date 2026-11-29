@@ -8,6 +8,8 @@ This document details the network topology, IP addressing, segmentation strategy
 
 The cybersecurity homelab runs on a **Kali Linux host** using **VirtualBox**. A centralized **pfSense firewall** acts as the core gateway and router between five internal virtual networks and two host-only management networks.
 
+![Home Lab Network Architecture](images/home_lab_network_architecture.png)
+
 ```mermaid
 flowchart TD
     subgraph Host["Physical Kali Host"]
