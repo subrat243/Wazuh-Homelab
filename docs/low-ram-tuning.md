@@ -141,6 +141,52 @@ Filebeat is lightweight and generally requires no adjustment.
 
 ---
 
+## 4.1 Disable the Indexer Performance Analyzer (Optional)
+
+The OpenSearch Performance Analyzer plugin collects performance metrics for monitoring tools. It is not needed in a single-node lab, and it runs an extra Java agent process that uses memory.
+
+### Step 1: Check whether it is installed
+Some Wazuh indexer builds may not include it:
+
+```bash
+sudo /usr/share/wazuh-indexer/bin/opensearch-plugin list
+ps aux | grep -i performance-analyzer | grep -v grep
+```
+
+If `opensearch-performance-analyzer` is not in the plugin list and no process shows up, there is nothing to disable. Skip the rest.
+
+### Step 2: Stop the indexer
+
+```bash
+sudo systemctl stop wazuh-indexer
+```
+
+### Step 3: Remove the plugin
+
+```bash
+sudo OPENSEARCH_PATH_CONF=/etc/wazuh-indexer \
+  /usr/share/wazuh-indexer/bin/opensearch-plugin remove opensearch-performance-analyzer
+```
+
+### Step 4: Start the indexer and verify
+
+```bash
+sudo systemctl start wazuh-indexer
+sudo /usr/share/wazuh-indexer/bin/opensearch-plugin list
+ps aux | grep -i performance-analyzer | grep -v grep
+free -h
+```
+
+The plugin should no longer be listed, the extra process should be gone, and the indexer should show slightly lower memory use.
+
+### Operational Notes:
+- Expect a modest saving (tens of MB up to roughly 100 to 200 MB), not a dramatic one. The JVM heap setting in Section 2.1 matters far more.
+- A Wazuh indexer package upgrade may reinstall the plugin. Re-check after upgrading.
+- To restore it, reinstall the plugin with `opensearch-plugin install` using the version matching your indexer, or reinstall the `wazuh-indexer` package.
+- Take a VM snapshot before removing plugins so you can roll back easily.
+
+---
+
 ## 5. Configure Swap as a Safety Net
 
 Swap acts as a safety cushion against OOM termination, not a substitute for physical RAM:
@@ -230,6 +276,7 @@ Wazuh includes native pre-built decoders for pfSense `filterlog`, enabling autom
 - [ ] Unused manager modules disabled in `ossec.conf`
 - [ ] `log_alert_level` set to 5 or higher
 - [ ] Dashboard Node heap capped at 512 MB
+- [ ] Performance Analyzer plugin removed (if present)
 - [ ] 2 GB swapfile provisioned with `vm.swappiness=10`
 - [ ] Fixed memory assigned on all hypervisor VMs (ballooning disabled)
 - [ ] pfSense syslog forwarding configured to port 514/UDP
