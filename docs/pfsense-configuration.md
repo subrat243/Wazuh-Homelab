@@ -44,15 +44,15 @@ pfSense processes firewall rules **top-to-bottom, first match wins**. By default
 
 | Order | Action | Protocol | Source | Destination | Port | Purpose / Notes |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **1** | ✅ **Pass** | TCP/UDP | CYBER net | CYBER address | `53` | DNS resolution via pfSense Unbound resolver |
-| **2** | ⏸ *Disabled* | Any | CYBER net | `!RFC1918` | Any | Temporary outbound internet for apt package updates |
-| **3** | ✅ **Pass** | UDP | CYBER net | `10.30.30.10` | `514` | Ingest syslog into Wazuh |
-| **4** | ✅ **Pass** | TCP | CYBER net | `10.30.30.10` | `1514:1515` | Wazuh agent registration (1515) & event streaming (1514) |
-| **5** | ⏸ *Disabled* | TCP | CYBER net | `10.30.30.10` | `5044` | Beats/Logstash log shipping (keep disabled if not using Beats) |
-| **6** | ⏸ *Disabled* | Any | CYBER net | AD subnets | Any | Lateral pivot drill rule (enable only during red-team exercises) |
-| **7** | ❌ **Block** | Any | CYBER net | MGMT subnets | Any | Prevent target compromise from reaching administrative plane |
-| **8** | ❌ **Block** | Any | CYBER net | MALWARE subnets | Any | Isolate targets from detonating malware samples |
-| **9** | ❌ **Block** | Any | CYBER net | SECURITY subnets | Any | Catch-all block preventing unauthorized access to the SIEM segment |
+| **1** | Pass | TCP/UDP | CYBER net | CYBER address | `53` | DNS resolution via pfSense Unbound resolver |
+| **2** | Disabled | Any | CYBER net | `!RFC1918` | Any | Temporary outbound internet for apt package updates |
+| **3** | Pass | UDP | CYBER net | `10.30.30.10` | `514` | Ingest syslog into Wazuh |
+| **4** | Pass | TCP | CYBER net | `10.30.30.10` | `1514:1515` | Wazuh agent registration (1515) & event streaming (1514) |
+| **5** | Disabled | TCP | CYBER net | `10.30.30.10` | `5044` | Beats/Logstash log shipping (keep disabled if not using Beats) |
+| **6** | Disabled | Any | CYBER net | AD subnets | Any | Lateral pivot drill rule (enable only during red-team exercises) |
+| **7** | Block | Any | CYBER net | MGMT subnets | Any | Prevent target compromise from reaching administrative plane |
+| **8** | Block | Any | CYBER net | MALWARE subnets | Any | Isolate targets from detonating malware samples |
+| **9** | Block | Any | CYBER net | SECURITY subnets | Any | Catch-all block preventing unauthorized access to the SIEM segment |
 
 > [!IMPORTANT]
 > The pass rules for Wazuh (Rules 3, 4, 5) must sit directly **above** the block rule for SECURITY (Rule 9). This enables endpoints to send telemetry to Wazuh without accessing the underlying management plane or host services.
@@ -63,10 +63,10 @@ pfSense processes firewall rules **top-to-bottom, first match wins**. By default
 
 | Order | Action | Protocol | Source | Destination | Port | Purpose / Notes |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **1** | ✅ **Pass** | TCP/UDP | SECURITY net | SECURITY address | `53` | Local DNS resolution |
-| **2** | ✅ **Pass** | TCP/UDP | `10.30.30.10` | `Internal_Lab_Subnets` | `SIEM_Scoped_ports` | Active vulnerability scans & agent health polling |
-| **3** | ✅ **Pass** | TCP/UDP | `10.30.30.10` | `!RFC1918_Networks` | `80, 443` | Threat intelligence feeds & vulnerability database downloads |
-| **4** | ❌ **Block** | Any | SECURITY net | Any | Any | Default deny all other egress traffic |
+| **1** | Pass | TCP/UDP | SECURITY net | SECURITY address | `53` | Local DNS resolution |
+| **2** | Pass | TCP/UDP | `10.30.30.10` | `Internal_Lab_Subnets` | `SIEM_Scoped_ports` | Active vulnerability scans & agent health polling |
+| **3** | Pass | TCP/UDP | `10.30.30.10` | `!RFC1918_Networks` | `80, 443` | Threat intelligence feeds & vulnerability database downloads |
+| **4** | Block | Any | SECURITY net | Any | Any | Default deny all other egress traffic |
 
 ---
 
@@ -74,7 +74,7 @@ pfSense processes firewall rules **top-to-bottom, first match wins**. By default
 
 | Order | Action | Protocol | Source | Destination | Port | Purpose / Notes |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **1** | ✅ **Pass** | Any | MGMT net | Any | Any | Administrative plane (Default anti-lockout & full routing) |
+| **1** | Pass | Any | MGMT net | Any | Any | Administrative plane (Default anti-lockout & full routing) |
 
 ---
 
@@ -82,7 +82,7 @@ pfSense processes firewall rules **top-to-bottom, first match wins**. By default
 
 | Order | Action | Protocol | Source | Destination | Port | Purpose / Notes |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **1** | ✅ **Pass** | Any | `192.168.56.1` (Kali) | Any | Any | Full admin access from physical Kali host to all subnets & Wazuh Web UI |
+| **1** | Pass | Any | `192.168.56.1` (Kali) | Any | Any | Full admin access from physical Kali host to all subnets & Wazuh Web UI |
 
 ---
 

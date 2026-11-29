@@ -1,6 +1,6 @@
-# 🛡️ Homelab: Wazuh SIEM/XDR in a Segmented Security Network
+# Homelab: Wazuh SIEM/XDR in a Segmented Security Network
 
-[![Status](https://img.shields.io/badge/status-in%20progress-yellow)](#-recommended-build-steps)
+[![Status](https://img.shields.io/badge/status-in%20progress-yellow)](#recommended-build-steps)
 [![Wazuh](https://img.shields.io/badge/Wazuh-4.14-blue)](https://documentation.wazuh.com/current/)
 [![Hypervisor](https://img.shields.io/badge/VirtualBox-Kali%20host-lightgrey)](https://www.virtualbox.org/)
 [![Firewall](https://img.shields.io/badge/pfSense-routing-orange)](https://www.pfsense.org/)
@@ -12,7 +12,7 @@ This repository documents the architecture, least-privilege network policies, se
 
 ---
 
-## 🎯 Lab Objectives
+## Lab Objectives
 
 - **Segmented SIEM Deployment**: Deploy a dedicated Wazuh All-in-One server (manager, indexer, and dashboard) in an isolated Security segment (`10.30.30.0/24`).
 - **Least-Privilege Network Access**: Control inter-subnet communications using pfSense rules that permit only telemetry streams (`TCP 1514-1515`, `UDP 514`) while blocking lateral movement.
@@ -21,7 +21,7 @@ This repository documents the architecture, least-privilege network policies, se
 
 ---
 
-## 🗺️ Recommended Build Steps
+## Recommended Build Steps
 
 Follow the sequence below. Each guide includes prerequisites, configuration steps, and validation checklists.
 
@@ -37,20 +37,20 @@ Follow the sequence below. Each guide includes prerequisites, configuration step
 
 ---
 
-## 📑 Documentation Index
+## Documentation Index
 
 | Document | Focus & Key Contents |
 | :--- | :--- |
-| 🏗️ [**Lab Architecture & Network Topology**](docs/architecture.md) | Subnet allocations, routing model, access planes, and port mapping |
-| 🛡️ [**pfSense Firewall & Network Setup**](docs/pfsense-configuration.md) | DHCP static reservation, inter-segment isolation, and firewall rules |
-| ⚙️ [**Wazuh Server Installation & Init**](docs/wazuh-installation.md) | VM hardware sizing, unattended installation, credentials, and web access |
-| 💻 [**Wazuh Agent Deployment Guide**](docs/agent-deployment.md) | Linux & Windows agent enrollment, Sysmon integration, and status validation |
-| 🔬 [**Security Use Cases & Detections**](docs/use-cases-and-detections.md) | FIM, SSH brute force, Active Response auto-blocking, CIS SCA, Sysmon, and custom rules |
-| 🧰 [**Operations & Troubleshooting**](docs/troubleshooting.md) | Management commands, log paths, debugging matrix, and `wazuh-logtest` |
+| [**Lab Architecture & Network Topology**](docs/architecture.md) | Subnet allocations, routing model, access planes, and port mapping |
+| [**pfSense Firewall & Network Setup**](docs/pfsense-configuration.md) | DHCP static reservation, inter-segment isolation, and firewall rules |
+| [**Wazuh Server Installation & Init**](docs/wazuh-installation.md) | VM hardware sizing, unattended installation, credentials, and web access |
+| [**Wazuh Agent Deployment Guide**](docs/agent-deployment.md) | Linux & Windows agent enrollment, Sysmon integration, and status validation |
+| [**Security Use Cases & Detections**](docs/use-cases-and-detections.md) | FIM, SSH brute force, Active Response auto-blocking, CIS SCA, Sysmon, and custom rules |
+| [**Operations & Troubleshooting**](docs/troubleshooting.md) | Management commands, log paths, debugging matrix, and `wazuh-logtest` |
 
 ---
 
-## 🔗 Official References
+## Official References
 
 - [Wazuh Documentation](https://documentation.wazuh.com/current/)
 - [Wazuh Installation Assistant Guide](https://documentation.wazuh.com/current/quickstart.html)
@@ -60,10 +60,10 @@ Follow the sequence below. Each guide includes prerequisites, configuration step
 
 ---
 
-## ⚠️ Lab Safety & Sanitization Note
+## Lab Safety & Sanitization Note
 This repository documents an isolated, simulated homelab environment. Never expose vulnerable endpoints to the public internet, do not commit real passwords or exported `config.xml` files, and always scrub private tokens or identifiable keys before publishing artifacts.
 
 ---
 
-## 📄 License
+## License
 This project is licensed under the [MIT License](LICENSE).
