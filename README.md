@@ -1,6 +1,6 @@
 # 🛡️ Homelab: Wazuh SIEM/XDR in a Segmented Security Network
 
-[![Status](https://img.shields.io/badge/status-in%20progress-yellow)](#-implementation-roadmap)
+[![Status](https://img.shields.io/badge/status-in%20progress-yellow)](#-recommended-build-steps)
 [![Wazuh](https://img.shields.io/badge/Wazuh-4.14-blue)](https://documentation.wazuh.com/current/)
 [![Hypervisor](https://img.shields.io/badge/VirtualBox-Kali%20host-lightgrey)](https://www.virtualbox.org/)
 [![Firewall](https://img.shields.io/badge/pfSense-routing-orange)](https://www.pfsense.org/)
@@ -9,21 +9,6 @@
 An enterprise-style cybersecurity homelab deploying **Wazuh** (open-source SIEM + XDR) in an isolated, firewall-segmented virtual network behind **pfSense** on a Kali Linux VirtualBox host. 
 
 This repository documents the architecture, least-privilege network policies, server provisioning, agent enrollment across diverse OS environments, and detection engineering use cases.
-
----
-
-## 📑 Documentation Structure
-
-The lab documentation is organized into focused, modular guides:
-
-| Document | Focus & Key Contents |
-| :--- | :--- |
-| 🏗️ [**Lab Architecture & Network Topology**](docs/architecture.md) | Subnet allocations, routing model, access planes, and port mapping |
-| 🛡️ [**pfSense Firewall & Network Setup**](docs/pfsense-configuration.md) | DHCP static reservation, inter-segment isolation, and firewall rules |
-| ⚙️ [**Wazuh Server Installation & Init**](docs/wazuh-installation.md) | VM hardware sizing, unattended installation, credentials, and web access |
-| 💻 [**Wazuh Agent Deployment Guide**](docs/agent-deployment.md) | Linux & Windows agent enrollment, Sysmon integration, and status validation |
-| 🔬 [**Security Use Cases & Detections**](docs/use-cases-and-detections.md) | FIM, SSH brute force, Active Response auto-blocking, CIS SCA, Sysmon, and custom rules |
-| 🧰 [**Operations & Troubleshooting**](docs/troubleshooting.md) | Management commands, log paths, debugging matrix, and `wazuh-logtest` |
 
 ---
 
@@ -36,43 +21,32 @@ The lab documentation is organized into focused, modular guides:
 
 ---
 
-## 🗺️ Implementation Roadmap
+## 🗺️ Recommended Build Steps
 
-- [x] **Phase 1: Security Segment Infrastructure**
-  - [x] Provision Ubuntu VM with hardware acceleration on `Security` internal network
-  - [x] Configure pfSense DHCP static mapping (`10.30.30.10`)
-  - [x] Configure pfSense firewall rules for host management and segment isolation
-- [x] **Phase 2: Wazuh Core Server Deployment**
-  - [x] Run unattended all-in-one installation (`wazuh-install.sh`)
-  - [x] Validate indexer, manager, dashboard, and filebeat services
-  - [x] Access web dashboard over HTTPS from Kali management plane
-  - [x] Enable remote syslog receiver (`514/UDP`)
-- [ ] **Phase 3: Endpoint Agent Rollout**
-  - [ ] Deploy Wazuh agent to Cyber range Linux targets (`10.10.10.0/24`)
-  - [ ] Deploy Wazuh agent to AD Domain Controller & Windows workstations (`10.20.20.0/24`)
-  - [ ] Deploy and integrate Sysmon with SwiftOnSecurity configuration
-- [ ] **Phase 4: Telemetry & Ingestion Hardening**
-  - [ ] Forward pfSense system and firewall filter logs to Wazuh via Syslog
-  - [ ] Map detections to MITRE ATT&CK framework
-- [ ] **Phase 5: Detection Engineering & Threat Hunting**
-  - [ ] Implement File Integrity Monitoring (FIM) for sensitive paths
-  - [ ] Deploy automated Active Response (temporary IP drop on brute force)
-  - [ ] Author custom XML rules and test via `wazuh-logtest`
-  - [ ] Conduct Kerberoasting and credential access simulations
-- [ ] **Phase 6: Advanced Capabilities**
-  - [ ] Integrate Suricata / Zeek for deep packet inspection and network security monitoring
-  - [ ] Configure malware sandbox analysis pipeline in the Malware segment (`10.40.40.0/24`)
-  - [ ] Implement automated alert forwarding (Email / Discord / Slack webhook)
+Follow the sequence below. Each guide includes prerequisites, configuration steps, and validation checklists.
+
+| Step | Work | Guide |
+| :---: | :--- | :--- |
+| **1** | Review topology, trust boundaries, segment allocations, and port mappings | [Network architecture](docs/architecture.md#1-high-level-network-topology) · [Subnet & IP plan](docs/architecture.md#2-segment-subnet-allocations) · [Ports](docs/architecture.md#4-wazuh-server-architecture--ports) |
+| **2** | Set up pfSense DHCP static reservation (`10.30.30.10`) for the Wazuh server | [DHCP static mapping](docs/pfsense-configuration.md#1-dhcp-static-mapping-for-the-wazuh-server) · [Netplan DHCP](docs/wazuh-installation.md#2-vm-network-configuration-netplan) |
+| **3** | Configure pfSense firewall policy for CYBER, SECURITY, and HOST_MGMT segments | [Firewall rules](docs/pfsense-configuration.md#2-firewall-rules-least-privilege-isolation) · [CYBER rules](docs/pfsense-configuration.md#21-cyber-segment-rules-101010024) · [SECURITY rules](docs/pfsense-configuration.md#22-security-segment-rules-103030024) |
+| **4** | Provision the Ubuntu VM, run the unattended Wazuh install, and verify web dashboard | [VM specifications](docs/wazuh-installation.md#1-virtual-machine-hardware-specifications) · [Wazuh installation](docs/wazuh-installation.md#4-wazuh-all-in-one-automated-installation) · [Dashboard login](docs/wazuh-installation.md#6-accessing-the-wazuh-dashboard) |
+| **5** | Deploy Wazuh agents to Linux targets and Windows/AD hosts with Sysmon integration | [Linux agent deployment](docs/agent-deployment.md#2-linux-agent-deployment-debian--ubuntu) · [Windows agent & Sysmon](docs/agent-deployment.md#3-windows-agent-deployment-active-directory--workstations) · [Agent validation](docs/agent-deployment.md#4-verification--validation) |
+| **6** | Execute detection use cases: FIM, SSH brute force, Active Response auto-blocking, and custom rules | [File Integrity Monitoring](docs/use-cases-and-detections.md#use-case-1-file-integrity-monitoring-fim) · [Brute force simulation](docs/use-cases-and-detections.md#use-case-2-ssh-brute-force-detection) · [Active Response](docs/use-cases-and-detections.md#use-case-3-automated-active-response-auto-block-attacker) · [Custom rules](docs/use-cases-and-detections.md#use-case-7-custom-detection-rules) |
+| **7** | Troubleshoot services, verify connectivity, and inspect live alert logs | [Service operations](docs/troubleshooting.md#1-quick-service-operations) · [Troubleshooting matrix](docs/troubleshooting.md#3-troubleshooting-matrix) · [Rule testing with wazuh-logtest](docs/troubleshooting.md#4-testing-rules-with-wazuh-logtest) |
 
 ---
 
-## ⚡ Quick Start / Core Workflow
+## 📑 Documentation Index
 
-1. **Review Architecture**: Familiarize yourself with the subnet layout in [Architecture Documentation](docs/architecture.md).
-2. **Setup pfSense**: Configure the static lease and firewall filter rules in [pfSense Configuration](docs/pfsense-configuration.md).
-3. **Deploy Wazuh**: Spin up the VM and install Wazuh following [Server Installation](docs/wazuh-installation.md).
-4. **Enroll Endpoints**: Install agents using commands in [Agent Deployment](docs/agent-deployment.md).
-5. **Run Exercises**: Execute the attack and detection scenarios in [Use Cases & Detections](docs/use-cases-and-detections.md).
+| Document | Focus & Key Contents |
+| :--- | :--- |
+| 🏗️ [**Lab Architecture & Network Topology**](docs/architecture.md) | Subnet allocations, routing model, access planes, and port mapping |
+| 🛡️ [**pfSense Firewall & Network Setup**](docs/pfsense-configuration.md) | DHCP static reservation, inter-segment isolation, and firewall rules |
+| ⚙️ [**Wazuh Server Installation & Init**](docs/wazuh-installation.md) | VM hardware sizing, unattended installation, credentials, and web access |
+| 💻 [**Wazuh Agent Deployment Guide**](docs/agent-deployment.md) | Linux & Windows agent enrollment, Sysmon integration, and status validation |
+| 🔬 [**Security Use Cases & Detections**](docs/use-cases-and-detections.md) | FIM, SSH brute force, Active Response auto-blocking, CIS SCA, Sysmon, and custom rules |
+| 🧰 [**Operations & Troubleshooting**](docs/troubleshooting.md) | Management commands, log paths, debugging matrix, and `wazuh-logtest` |
 
 ---
 
