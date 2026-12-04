@@ -113,8 +113,18 @@ To view or restore passwords at any time:
 sudo tar -O -xvf wazuh-install-files.tar wazuh-install-files/wazuh-passwords.txt
 ```
 
+### 4.2 Changing the Admin Password
+To rotate or update the `admin` user password (or other Wazuh internal users) using the Wazuh passwords tool:
+
+```bash
+sudo /usr/share/wazuh-indexer/plugins/opensearch-security/tools/wazuh-passwords-tool.sh -u admin -p 'NewStrongPassword'
+```
+
+> [!NOTE]
+> If the tool path differs on your version, check the Wazuh documentation for "change the password of Wazuh users".
+
 > [!CAUTION]
-> Never commit `wazuh-install-files.tar` or `wazuh-passwords.txt` to any public Git repository.
+> Never commit `wazuh-install-files.tar`, `wazuh-passwords.txt`, or real passwords to any Git repository.
 
 ---
 
